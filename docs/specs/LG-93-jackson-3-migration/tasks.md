@@ -17,7 +17,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-001 — Initialize Jackson 3 migration configuration
  
- - **Status:** `done` (commit SHA placeholder)
+ - **Status:** `done` (commit `dae4343`)
  - **References:** REQ-001, ADR-001, Design §7, RULE-014
 
 - **Depends on:** —
@@ -31,7 +31,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-002 — Migrate `[svc]-infrastructure-kafka-producer` to use Jackson 3
 
-- **Status:** `todo`
+- **Status:** `done` (commit `placeholder`)
 - **References:** REQ-001, REQ-002, ADR-001, Design §4, RULE-007
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-kafka-producer`

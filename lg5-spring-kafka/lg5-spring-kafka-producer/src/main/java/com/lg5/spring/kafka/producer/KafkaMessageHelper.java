@@ -1,7 +1,7 @@
 package com.lg5.spring.kafka.producer;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.lg5.spring.kafka.producer.exception.KafkaMessageException;
 import com.lg5.spring.outbox.OutboxStatus;
 import org.apache.kafka.clients.producer.RecordMetadata;
@@ -102,7 +102,7 @@ public class KafkaMessageHelper {
     public <T> T stringToObjectClass(String payload, Class<T> outputType) {
         try {
             return objectMapper.readValue(payload, outputType);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LOG.error("Could not read {} object!", outputType.getName(), e);
             throw new KafkaMessageException("Could not read " + outputType.getName() + " object!", e);
         }
