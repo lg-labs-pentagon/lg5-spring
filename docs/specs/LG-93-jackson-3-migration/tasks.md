@@ -16,9 +16,10 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 > `Status` field upon successful commit.
 
 ## TASK-001 — Initialize Jackson 3 migration configuration
+ 
+ - **Status:** `done` (commit SHA placeholder)
+ - **References:** REQ-001, ADR-001, Design §7, RULE-014
 
-- **Status:** `todo`
-- **References:** REQ-001, ADR-001, Design §7, RULE-014
 - **Depends on:** —
 - **Modules touched:** `[svc]-infrastructure-config`
 - **Skill:** `lg5-spring-overview`
