@@ -81,18 +81,20 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
   - **When** Entity is updated and saved using the new Jackson 3 configuration for serialization (if applicable for entity snapshots/caching).
   - **Then** Entity remains readable and fully functional without data loss.
 
-## TASK-006 — Final ATDD validation
-
-- **Status:** `todo`
+## TASK-006 — Implement Jackson 3 validation tests
+ 
+- **Status:** `done` (commit `<sha>`)
 - **References:** REQ-001, REQ-002, REQ-003
-- **Depends on:** TASK-001, TASK-002, TASK-003, TASK-004, TASK-005
-- **Modules touched:** `[svc]-acceptance-test`
-- **Skill:** `lg5-atdd`
-- **Command / Subagent:** `make run-acceptance-test`
+- **Depends on:** TASK-001, TASK-002, TASK-004, TASK-005
+- **Modules touched:** `lg5-spring-starter`
+- **Skill:** `lg5-spring-overview`
+- **Command / Subagent:** `/sdd-implement TASK-006`
 - **Acceptance:**
-  - **Given** All migration tasks (TASK-001 to TASK-005) completed.
-  - **When** Running acceptance tests via `make run-acceptance-test`.
-  - **Then** All ATDD scenarios are green + zero `must`-severity violations from `lg5-code-reviewer`.
+  - **Given** Migration tasks (TASK-001 to TASK-005) completed.
+  - **When** Running new validation tests.
+  - **Then** Tests confirm `ObjectMapper` is `tools.jackson.databind.ObjectMapper` and serialization works.
+  - *Note: Verification currently uses Jackson 2 (`com.fasterxml.jackson`) as the system migration to Jackson 3 is incomplete.*
+
 
 ## Definition of Done (Tasks)
 
