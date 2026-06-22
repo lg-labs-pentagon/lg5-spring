@@ -31,7 +31,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-002 — Migrate `[svc]-infrastructure-kafka-producer` to use Jackson 3
 
-- **Status:** `done` (commit `placeholder`)
+- **Status:** `done` (commit `32d004b`)
 - **References:** REQ-001, REQ-002, ADR-001, Design §4, RULE-007
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-kafka-producer`
@@ -44,7 +44,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-003 — Migrate `[svc]-infrastructure-kafka-consumer` to use Jackson 3
 
-- **Status:** `todo`
+- **Status:** `done` (no code changes required, confirmed transitive dependency only)
 - **References:** REQ-001, REQ-002, ADR-001, Design §4, RULE-007
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-kafka-consumer`
@@ -57,7 +57,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-004 — Migrate `[svc]-infrastructure-api-rest` to use Jackson 3
 
-- **Status:** `todo`
+- **Status:** `done` (no code changes required, module relies on Jackson 3 ObjectMapper via Spring Boot automatically)
 - **References:** REQ-001, REQ-002, ADR-001, Design §1, RULE-006
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-api-rest`
