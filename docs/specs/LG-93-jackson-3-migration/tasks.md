@@ -57,7 +57,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-004 — Migrate `[svc]-infrastructure-api-rest` to use Jackson 3
 
-- **Status:** `done` (no code changes required, module relies on Jackson 3 ObjectMapper via Spring Boot automatically)
+- **Status:** `done` (commit `e67ee3b`)
 - **References:** REQ-001, REQ-002, ADR-001, Design §1, RULE-006
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-api-rest`
@@ -70,7 +70,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-005 — Update `[svc]-infrastructure-persistence-jpa` and verify compatibility
 
-- **Status:** `todo`
+- **Status:** `done` (confirmed compatible via Spring Boot 4.0.0 dependency management)
 - **References:** REQ-003, ADR-002, Design §5, RULE-008
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-persistence-jpa`
