@@ -1,5 +1,5 @@
 dependencies {
     api(libs.springboot.data.jpa)
     api(libs.postgresql)
-    api(libs.liquibase)
+    api(libs.springboot.liquibase)
 }

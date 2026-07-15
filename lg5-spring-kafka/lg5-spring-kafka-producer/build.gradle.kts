@@ -14,13 +14,14 @@ sourceSets {
 }
 dependencies {
     implementation(libs.springboot.starter)
-    api(libs.spring.kafka)
+    api(libs.springboot.kafka)
     implementation(libs.springboot.logging)
     api(libs.kafka.avro.serializer){
         exclude(group = "org.slf4j", module = "slf4j-log4j12")
         exclude(group = "log4j", module = "log4j")
         exclude(group = "io.swagger", module = "swagger-annotation")
         exclude(group = "io.swagger", module = "swagger-core")
+        exclude(group = "org.apache.kafka", module = "kafka-clients")
     }
 
     implementation(libs.springboot.json)

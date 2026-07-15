@@ -17,7 +17,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-001 — Initialize Jackson 3 migration configuration
  
- - **Status:** `done` (commit `dae4343`)
+- **Status:** `done` (commit `dae4343`; corrected and validated with local version `1.0.0-alpha.lg93.20260715.7`)
  - **References:** REQ-001, ADR-001, Design §7, RULE-014
 
 - **Depends on:** —
@@ -31,7 +31,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-002 — Migrate `[svc]-infrastructure-kafka-producer` to use Jackson 3
 
-- **Status:** `done` (commit `32d004b`)
+- **Status:** `done` (commit `32d004b`; Spring Kafka 4 integration validated in `blank-service`)
 - **References:** REQ-001, REQ-002, ADR-001, Design §4, RULE-007
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-kafka-producer`
@@ -44,7 +44,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-003 — Migrate `[svc]-infrastructure-kafka-consumer` to use Jackson 3
 
-- **Status:** `done` (no code changes required, confirmed transitive dependency only)
+- **Status:** `done` (Spring Kafka 4 batch consumption validated in `blank-service`)
 - **References:** REQ-001, REQ-002, ADR-001, Design §4, RULE-007
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-kafka-consumer`
@@ -57,7 +57,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-004 — Migrate `[svc]-infrastructure-api-rest` to use Jackson 3
 
-- **Status:** `done` (commit `e67ee3b`)
+- **Status:** `done` (commit `e67ee3b`; Boot-managed Jackson 3 HTTP mapper validated in `blank-service`)
 - **References:** REQ-001, REQ-002, ADR-001, Design §1, RULE-006
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-api-rest`
@@ -70,7 +70,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-005 — Update `[svc]-infrastructure-persistence-jpa` and verify compatibility
 
-- **Status:** `done` (confirmed compatible via Spring Boot 4.0.0 dependency management)
+- **Status:** `done` (Boot 4 Liquibase starter and persisted-data path validated in `blank-service`)
 - **References:** REQ-003, ADR-002, Design §5, RULE-008
 - **Depends on:** TASK-001
 - **Modules touched:** `[svc]-infrastructure-persistence-jpa`
@@ -83,7 +83,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
 
 ## TASK-006 — Implement Jackson 3 validation tests
  
-- **Status:** `done` (commit `<sha>`)
+- **Status:** `done` (commit `2e5c4c6`; corrected to assert Boot-managed Jackson 3 `JsonMapper`)
 - **References:** REQ-001, REQ-002, REQ-003
 - **Depends on:** TASK-001, TASK-002, TASK-004, TASK-005
 - **Modules touched:** `lg5-spring-starter`
@@ -93,7 +93,7 @@ description: Atomic, verifiable TASK-NNN list derived from a Plan for LG-93-jack
   - **Given** Migration tasks (TASK-001 to TASK-005) completed.
   - **When** Running new validation tests.
   - **Then** Tests confirm `ObjectMapper` is `tools.jackson.databind.ObjectMapper` and serialization works.
-  - *Note: Verification currently uses Jackson 2 (`com.fasterxml.jackson`) as the system migration to Jackson 3 is incomplete.*
+  - *Validation evidence is recorded in [`verify-report.md`](verify-report.md).*
 
 
 ## Definition of Done (Tasks)

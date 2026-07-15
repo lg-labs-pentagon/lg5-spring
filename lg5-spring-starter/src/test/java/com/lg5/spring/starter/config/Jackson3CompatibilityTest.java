@@ -1,36 +1,38 @@
 package com.lg5.spring.starter.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.autoconfigure.AutoConfigurations;
+import org.springframework.boot.jackson.autoconfigure.JacksonAutoConfiguration;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@SpringBootTest(classes = JacksonConfig.class)
-public class Jackson3CompatibilityTest {
+class Jackson3CompatibilityTest {
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    private final ApplicationContextRunner contextRunner = new ApplicationContextRunner()
+            .withConfiguration(AutoConfigurations.of(JacksonConfig.class, JacksonAutoConfiguration.class));
 
     @Test
-    public void testObjectMapperIsJackson3() {
-        assertNotNull(objectMapper);
-        // Verify class name
-        String className = objectMapper.getClass().getName();
-        
-        // Note: The task expects tools.jackson.databind.ObjectMapper, but we are currently
-        // on Jackson 2 (com.fasterxml.jackson).
-        assertEquals("com.fasterxml.jackson.databind.json.JsonMapper", className);
+    void providesJackson3ObjectMapper() {
+        contextRunner.run(context -> {
+            JsonMapper objectMapper = context.getBean(JsonMapper.class);
+            assertNotNull(objectMapper);
+            assertEquals("tools.jackson.databind.json.JsonMapper", objectMapper.getClass().getName());
+            assertTrue(objectMapper.isEnabled(MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES));
+        });
     }
 
     @Test
-    public void testSerialization() throws Exception {
-        // Simple serialization test
-        String json = objectMapper.writeValueAsString(new TestDto("test"));
-        assertEquals("{\"name\":\"test\"}", json);
+    void serializesAndReadsCaseInsensitiveProperties() {
+        contextRunner.run(context -> {
+            JsonMapper objectMapper = context.getBean(JsonMapper.class);
+            assertEquals("{\"name\":\"test\"}", objectMapper.writeValueAsString(new TestDto("test")));
+            assertEquals("legacy", objectMapper.readValue("{\"NAME\":\"legacy\"}", TestDto.class).name);
+        });
     }
 
     static class TestDto {

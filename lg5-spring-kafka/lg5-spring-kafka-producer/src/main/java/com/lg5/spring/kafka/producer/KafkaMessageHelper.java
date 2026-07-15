@@ -4,6 +4,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 import com.lg5.spring.kafka.producer.exception.KafkaMessageException;
 import com.lg5.spring.outbox.OutboxStatus;
+import org.apache.avro.specific.SpecificRecordBase;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,7 +25,8 @@ public class KafkaMessageHelper {
     }
 
 
-    public  <T> BiConsumer<SendResult<String, T>, Throwable> getCallback(String topicName, T avroModel) {
+    public <T extends SpecificRecordBase> BiConsumer<SendResult<String, T>, Throwable> getCallback(
+            String topicName, T avroModel) {
         return (result, ex) -> {
             if (ex == null) {
                 final RecordMetadata metadata = result.getRecordMetadata();
@@ -54,12 +56,12 @@ public class KafkaMessageHelper {
         };
     }
 
-    public <T, U> BiConsumer<SendResult<String, T>, Throwable> getKafkaCallback(String topicName,
-                                                                                T avroModel,
-                                                                                U outboxMessage,
-                                                                                BiConsumer<U, OutboxStatus>
-                                                                                        outboxCallback,
-                                                                                String eventId) {
+    public <T extends SpecificRecordBase, U> BiConsumer<SendResult<String, T>, Throwable> getKafkaCallback(
+            String topicName,
+            T avroModel,
+            U outboxMessage,
+            BiConsumer<U, OutboxStatus> outboxCallback,
+            String eventId) {
 
         return (result, ex) -> {
             if (ex == null) {
@@ -73,8 +75,8 @@ public class KafkaMessageHelper {
                                 Timestamp {};
                                 at time {};
                                 """,
-                        eventId,
                         metadata.topic(),
+                        eventId,
                         metadata.partition(),
                         metadata.offset(),
                         metadata.timestamp(),
@@ -89,10 +91,10 @@ public class KafkaMessageHelper {
                                  - outbox type: {}
                                  - to topic {}
                                 """,
-                        eventId,
                         avroModel.getClass().getName(),
-                        outboxMessage.getClass().getName(),
+                        eventId,
                         avroModel.toString(),
+                        outboxMessage.getClass().getName(),
                         topicName, ex);
                 outboxCallback.accept(outboxMessage, OutboxStatus.FAILED);
             }

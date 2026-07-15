@@ -8,11 +8,14 @@ subprojects {
     apply(plugin = "java-library")
     apply(plugin = "maven-publish")
 
+    dependencies {
+        add("implementation", platform(rootProject.libs.springboot.dependencies))
+    }
+
     publishing {
         publications {
             create<MavenPublication>("mavenJava") {
                 from(components["java"])
-                pom.packaging = "pom"
             }
         }
         repositories {
