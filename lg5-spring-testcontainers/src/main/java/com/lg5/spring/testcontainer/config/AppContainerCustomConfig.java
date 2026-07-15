@@ -15,7 +15,7 @@ import java.util.Map;
 import static com.lg5.spring.testcontainer.util.Constant.APP_PORT_DEFAULT;
 
 @TestConfiguration
-@ConditionalOnProperty(name = "testcontainers.app.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "testcontainers.app.enabled", havingValue = "true")
 public class AppContainerCustomConfig extends BaseContainerCustomConfig {
 
     private final Logger LOG = LoggerFactory.getLogger(this.getClass());
@@ -32,10 +32,10 @@ public class AppContainerCustomConfig extends BaseContainerCustomConfig {
     @Value("${application.image.name}")
     private String imageName;
 
-    @Value("${application.log.destination.path: ./target/logs}")
+    @Value("${application.traces.file.destination-path:./target/logs}")
     private String logDestinationPath;
 
-    @Value("${application.log.source.path: /logs}")
+    @Value("${application.traces.file.source-path:/tmp}")
     private String logSourcePath;
 
 
@@ -66,7 +66,8 @@ public class AppContainerCustomConfig extends BaseContainerCustomConfig {
 
     private Map<String, String> appWithEnv() {
         return Map.of(
-                "SERVER_PORT", String.valueOf(serverPort)
+                "SERVER_PORT", String.valueOf(serverPort),
+                "LOG_PATH", traceFileEnabled ? logSourcePath : "/tmp"
         );
     }
 

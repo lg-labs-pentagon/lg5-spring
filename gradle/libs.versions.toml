@@ -1,6 +1,5 @@
 [versions]
 springboot-version = "4.0.0"
-springframework-version = "6.2.2"
 junit-jupiter-version = "6.0.2"
 lombok-version = "1.18.46"
 guava-version = "33.4.0-jre"
@@ -12,14 +11,12 @@ slf4j-version= "2.0.17"
 
 # Data
 postgresql-version="42.7.5"
-liquibase-version="4.31.0"
 
 # Rest Client
 openfeign-version="5.0.2"
 
 # Kafka Consumer
 avro-version="1.12.0"
-spring-kafka-version="3.3.2"
 
 #Kafka Publisher
 kafka-avro-serializer-version="7.8.0"
@@ -47,7 +44,7 @@ codehaus-janino-version="3.1.12"
 
 # utils
 awaitility-version="4.3.0"
-rest-assured-version="5.5.0"
+rest-assured-version="6.0.1"
 apache-commons-version="3.18.0"
 
 mapstruct-version="1.6.3"
@@ -77,12 +74,13 @@ springboot-docker-compose = { group = "org.springframework.boot", name = "spring
 springboot-start-aop = { group = "org.springframework.boot", name = "spring-boot-starter-aop", version.ref = "springboot-version" }
 # Spring Data JPA
 springboot-data-jpa = { group = "org.springframework.boot", name = "spring-boot-starter-data-jpa", version.ref = "springboot-version" }
+springboot-kafka = { group = "org.springframework.boot", name = "spring-boot-starter-kafka", version.ref = "springboot-version" }
 postgresql = { group = "org.postgresql", name = "postgresql", version.ref = "postgresql-version" }
-liquibase = { group = "org.liquibase", name = "liquibase-core", version.ref = "liquibase-version" }
+springboot-liquibase = { group = "org.springframework.boot", name = "spring-boot-starter-liquibase", version.ref = "springboot-version" }
 
 #Spring
-spring-tx = { group = "org.springframework", name = "spring-tx", version.ref = "springframework-version" }
-spring-context = { group = "org.springframework", name = "spring-context", version.ref = "springframework-version" }
+spring-tx = { group = "org.springframework", name = "spring-tx" }
+spring-context = { group = "org.springframework", name = "spring-context" }
 # Rest Client
 openfeign = { group = "org.springframework.cloud", name = "spring-cloud-starter-openfeign", version.ref = "openfeign-version" }
 
@@ -117,7 +115,6 @@ mapstruct={ group = "org.mapstruct", name = "mapstruct", version.ref = "mapstruc
 lombokmapstruct-binding={ group = "org.projectlombok", name = "lombok-mapstruct-binding", version.ref = "lombok-mapstruct-binding-version" }
 
 #events
-spring-kafka = { group = "org.springframework.kafka", name = "spring-kafka", version.ref = "spring-kafka-version" }
 apache-avro = { group = "org.apache.avro", name = "avro", version.ref = "avro-version" }
 avro-plugin = { group = "org.apache.avro", name = "avro-maven-plugin", version.ref = "avro-version" }
 kafka-avro-serializer = { group = "io.confluent", name = "kafka-avro-serializer", version.ref = "kafka-avro-serializer-version" }
